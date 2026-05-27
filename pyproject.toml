@@ -1,0 +1,5 @@
+[tool.pytest.ini_options]
+# Inclui a raiz do projeto no sys.path para que "from src.config import ..."
+# funcione ao rodar `pytest` direto (sem precisar de `python -m pytest`).
+pythonpath = ["."]
+testpaths = ["tests"]

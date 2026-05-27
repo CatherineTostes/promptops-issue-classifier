@@ -1,0 +1,20 @@
+{"title": "App crashes on startup after updating to v2.3", "body": "Since I upgraded to v2.3 the app throws a NullPointerException right when it opens. Stack trace attached. Worked fine on v2.2.", "label": "bug"}
+{"title": "Add dark mode support", "body": "It would be great to have a dark theme for the dashboard. My eyes hurt at night. Maybe a toggle in settings?", "label": "feature"}
+{"title": "How do I configure the proxy settings?", "body": "I can't find where to set up an HTTP proxy in the docs. Is there an environment variable for this?", "label": "question"}
+{"title": "Typo in installation guide", "body": "The README says `pip install foober` but the package is actually called `foobar`. Please fix the install command.", "label": "documentation"}
+{"title": "Export to CSV returns empty file", "body": "When I click Export -> CSV the downloaded file is 0 bytes. Exporting to JSON works fine. Reproducible 100% of the time on Chrome.", "label": "bug"}
+{"title": "Support for SAML single sign-on", "body": "Our company requires SAML SSO for all internal tools. Could you add SAML as an authentication option?", "label": "feature"}
+{"title": "Is this library thread-safe?", "body": "I want to call the client from multiple threads. Are the methods safe to share a single client instance across threads?", "label": "question"}
+{"title": "API reference missing for the `retry` parameter", "body": "The `request()` function accepts a `retry` argument but it's not documented anywhere in the API reference. What values does it accept?", "label": "documentation"}
+{"title": "Memory leak when processing large files", "body": "Processing a 2GB file causes memory usage to grow without bound until the process is OOM-killed. Smaller files are fine.", "label": "bug"}
+{"title": "Allow custom date format in reports", "body": "Reports currently use MM/DD/YYYY only. We're in Europe and need DD/MM/YYYY. Please make the date format configurable.", "label": "feature"}
+{"title": "What's the difference between `flush()` and `close()`?", "body": "Both seem to write pending data. When should I use one over the other? Couldn't tell from the method names.", "label": "question"}
+{"title": "Broken link in CONTRIBUTING.md", "body": "The link to the code style guide in CONTRIBUTING.md returns a 404. It should point to docs/style.md.", "label": "documentation"}
+{"title": "Login button does nothing on Safari", "body": "Clicking 'Log in' on Safari 17 has no effect — no network request, no error. Works on Firefox and Chrome.", "label": "bug"}
+{"title": "Add webhook support for events", "body": "We'd like to receive HTTP callbacks when a job finishes instead of polling the status endpoint. Can you add webhooks?", "label": "feature"}
+{"title": "Can I run this on Python 3.9?", "body": "The badge shows 3.10+ but I'm stuck on 3.9 at work. Will it work, or are there 3.10-only features in use?", "label": "question"}
+{"title": "Outdated screenshots in the user guide", "body": "The screenshots in docs/user-guide.md show the old UI from v1. The current UI looks completely different now.", "label": "documentation"}
+{"title": "Timestamps are off by one hour during DST", "body": "Events logged during daylight saving time show a timestamp one hour earlier than they actually occurred. UTC offset bug?", "label": "bug"}
+{"title": "Provide an official Docker image", "body": "Setting up dependencies manually is painful. It would help a lot if you published an official Docker image on Docker Hub.", "label": "feature"}
+{"title": "Where are the log files stored on Windows?", "body": "I need to grab the logs for support but I can't find them on Windows. The docs only mention the Linux path.", "label": "question"}
+{"title": "Example in quickstart doesn't match current API", "body": "The quickstart calls `client.run(task)` but the method was renamed to `client.execute(task)`. The example no longer runs.", "label": "documentation"}

@@ -1,0 +1,50 @@
+name: Prompt Quality Gate
+
+# Roda quando um Pull Request mexe no prompt, no dataset ou no código de
+# avaliação. É o "teste de regressão de prompt": se as métricas caírem abaixo
+# do limite, o check falha e o PR não pode ser mergeado.
+on:
+  pull_request:
+    paths:
+      - "prompts/**"
+      - "datasets/**"
+      - "src/**"
+      - "tests/**"
+  workflow_dispatch: {} # permite rodar manualmente pela aba Actions
+
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      # 1) Testes baratos primeiro (sem chamar API). Falham rápido e barato.
+      - name: Run prompt structure tests
+        run: pytest -v
+
+      # 2) Publica a versão do prompt deste PR no LangSmith para avaliá-la.
+      - name: Push prompt version
+        env:
+          LANGSMITH_API_KEY: ${{ secrets.LANGSMITH_API_KEY }}
+          LANGSMITH_TRACING: "true"
+        run: python -m src.push_prompt
+
+      # 3) Avaliação + gate. Sai != 0 se alguma métrica reprovar -> CI falha.
+      - name: Evaluate prompt and enforce quality gate
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          LANGSMITH_API_KEY: ${{ secrets.LANGSMITH_API_KEY }}
+          LANGSMITH_TRACING: "true"
+        run: python -m src.evaluate
