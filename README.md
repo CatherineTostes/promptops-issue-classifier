@@ -8,12 +8,7 @@ Request é bloqueado — exatamente como um teste de regressão para código.
 Construído com **[LangSmith](https://smith.langchain.com)** (Prompt Hub +
 avaliação + tracing), **LangChain** e a **API da OpenAI**.
 
-> Projeto de prática do módulo *Gerenciamento e Versionamento de Prompts* do
-> MBA em Engenharia de Software com IA (Full Cycle).
-
 ---
-
-## A ideia em uma frase
 
 > O texto do prompt **não vive no código**. Ele vive no LangSmith Prompt Hub,
 > versionado. A aplicação puxa uma versão específica (`prod`). Toda alteração é
@@ -142,7 +137,7 @@ Saída (exemplo):
 
 ---
 
-## O ciclo de versionamento (o que o módulo ensina, na prática)
+## O ciclo de versionamento
 
 1. **Edite** `prompts/issue_classifier.yaml` e abra um Pull Request.
 2. O **CI** roda automaticamente: testes de estrutura → publica a versão no
@@ -178,9 +173,3 @@ O workflow `.github/workflows/eval.yml` dispara em PRs que tocam `prompts/`,
   confiança ou usar um LLM-as-judge para a qualidade da justificativa.
 - **Dataset maior e real**: importar issues reais de um repo público via API do
   GitHub e rotular para ampliar a cobertura.
-
----
-
-## Stack
-
-LangSmith · LangChain · OpenAI (GPT-4.1 Mini) · Pydantic · pytest · GitHub Actions
